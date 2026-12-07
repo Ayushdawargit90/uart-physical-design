@@ -85,8 +85,8 @@ module tb_uart_reg;
 
   initial begin
     repeat (5) @(posedge clk);
-    if (tx_busy !== 1'b0 || rx_busy !== 1'b0) begin
-      $display("FAIL: busy high during reset");
+    if (tx_busy !== 1'b0 || rx_busy !== 1'b0 || m_axis_tvalid !== 1'b0) begin
+      $display("FAIL: unexpected outputs during reset");
       errors = errors + 1;
     end
 
@@ -97,12 +97,11 @@ module tb_uart_reg;
     send_byte(8'h3C);
     expect_rx_byte(8'h3C);
 
-    prescale = 16'd1;
     m_axis_tready = 1'b0;
     send_byte(8'hA7);
     repeat (300) @(posedge clk);
     if (!m_axis_tvalid) begin
-      $display("FAIL: m_axis_tvalid did not stay asserted under backpressure");
+      $display("FAIL: m_axis_tvalid dropped under backpressure");
       errors = errors + 1;
     end
     pattern = m_axis_tdata;
@@ -118,14 +117,14 @@ module tb_uart_reg;
     expect_rx_byte(8'h55);
 
     prescale = 16'd1;
-    for (i = 0; i < 16; i = i + 1) begin
-      pattern = (i * 8'h11) ^ 8'h5A;
+    for (i = 0; i < 256; i = i + 1) begin
+      pattern = (i[7:0] * 8'h1D) ^ 8'hA5;
       send_byte(pattern);
       expect_rx_byte(pattern);
     end
 
     if (errors == 0)
-      $display("PASS: all UART RTL regression checks succeeded");
+      $display("PASS: all UART F1-F6 RTL regression checks succeeded");
     else
       $display("FAIL: %0d errors encountered", errors);
 
