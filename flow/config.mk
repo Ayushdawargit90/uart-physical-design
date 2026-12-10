@@ -6,5 +6,5 @@ export VERILOG_FILES = \
   $(DESIGN_HOME)/src/$(DESIGN_NICKNAME)/uart_tx.v \
   $(DESIGN_HOME)/src/$(DESIGN_NICKNAME)/uart_rx.v
 
-export SDC_FILE = $(DESIGN_HOME)/../flow/constraint.sdc
+export SDC_FILE = /home/ayushd/uart-project/flow/constraint.sdc
 export CORE_UTILIZATION = 45

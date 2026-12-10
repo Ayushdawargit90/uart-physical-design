@@ -1,0 +1,10 @@
+VCD info: dumpfile tb_uart.vcd opened for output.
+F1 PASS
+F2 PASS
+F3 PASS
+  loopback: 256 bytes received, 0 mismatches
+F4 PASS
+F5 PASS
+F6 PASS
+REGRESSION RESULT: ALL TESTS PASSED (F1-F6)
+tb/uart_tb.v:216: $finish called at 431855000 (1ps)
