@@ -1,6 +1,6 @@
 # Pre-Sweep Predictions (P1-P4)
 
-- **P1 (Area & utilization):** A small UART block on `sky130hd` will be relatively compact compared to larger blocks, and tightening clock period will increase buffer/sizing cells and area slightly.
-- **P2 (Timing / WNS / TNS):** At relaxed clock periods (such as `10.0 ns`), timing should meet easily; pushing to much shorter clock periods will eventually show negative slack.
-- **P3 (Power):** Dynamic power will scale up as clock frequency increases (shorter period) and with higher switching activity.
-- **P4 (Sweep trade-off / knee):** Tightening clock period past the logic/datapath delay knee will cause sharp timing degradation or routing/cell-density pressure before area changes dramatically.
+- **P1:** Around 8 ns to 10 ns at 45% utilization. UART is a small design, so moderate clock periods should pass easily, and setup timing will likely start failing once I go below 10 ns.
+- **P2:** Reducing the clock period will slightly increase the cell area (by around 5% to 15%) because the tool will use bigger cells and add buffers to meet timing. Changing the utilization percentage mainly changes the overall die size (lower utilization gives a larger die), while the actual cell area stays almost the same unless congestion forces some resizing.
+- **P3:** Probably `uart_rx`, specifically along the receive bit-timing counter, state-machine control logic, and shift-register path between flip-flops.
+- **P4:** hold fixing will probably still add a few buffers on short paths between flip-flops even at the tightest clock period.
