@@ -19,3 +19,6 @@ git status
 
 # Review baseline reports and logs
 ls -la report/ results/
+
+## AI-Use Statement
+AI tools were used for troubleshooting, initial scaffolding of the testbench/configs, and documentation. All simulations, OpenROAD runs, and verifications were executed locally.
