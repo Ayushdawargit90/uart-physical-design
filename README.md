@@ -12,8 +12,8 @@ SSA IIT BOMBAY Winter Semiconductor School project I-1.
 ## Reproduce Simulation & Baseline
 Run from the repo root inside WSL2 Ubuntu 24.04 (Yosys 0.63.0, OpenROAD 26Q3-771):
 
-##PREDICTION
-"predictions.md was my initial blind guess (8–10 ns), and p1_p4.md was my revised prediction (2.5 ns) after the 5.0 ns pilot runs at 35/55/65%, right before the final 12-run sweep on 30/45/60%."
+## PREDICTION
+predictions.md was my initial blind guess (8–10 ns), and p1_p4.md was my revised prediction (2.5 ns) after the 5.0 ns pilot runs at 35/55/65%, right before the final 12-run sweep on 30/45/60%.
 
 ```bash
 # Check git status and relative SDC path
