@@ -6,5 +6,5 @@ export VERILOG_FILES = \
   $(DESIGN_HOME)/src/$(DESIGN_NICKNAME)/uart_tx.v \
   $(DESIGN_HOME)/src/$(DESIGN_NICKNAME)/uart_rx.v
 
-export SDC_FILE = $(dir $(abspath $(lastword $(MAKEFILE_LIST))))constraint.sdc
-export CORE_UTILIZATION = 45
+export SDC_FILE  ?= $(dir $(abspath $(lastword $(MAKEFILE_LIST))))constraint.sdc
+export CORE_UTILIZATION  ?= 45
