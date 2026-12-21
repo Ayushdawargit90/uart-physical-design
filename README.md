@@ -22,3 +22,6 @@ ls -la report/ results/
 
 ## AI-Use Statement
 AI tools were used for troubleshooting, initial scaffolding of the testbench/configs, and documentation. All simulations, OpenROAD runs, and verifications were executed locally.
+
+## AI Usage & Disclosure
+As a second-year Electrical Engineering student whose coursework so far covers digital systems (and not yet physical design, static timing analysis, or VLSI), I used AI to help draft the initial P1–P4 sweep predictions (`predictions/p1_p4.md`) and troubleshoot OpenROAD-flow-scripts/Crucible environment errors. All timing, area, power, DRC, and failure results in this repository come directly from the actual tool logs and reports.
