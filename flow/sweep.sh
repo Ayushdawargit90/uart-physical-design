@@ -2,11 +2,11 @@
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-ORFS_FLOW="$HOME/OpenROAD-flow-scripts/flow"
+ORFS_FLOW="${ORFS_FLOW:-$ROOT_DIR/../OpenROAD-flow-scripts/flow}"
 DESIGN_CONFIG="$ROOT_DIR/flow/config.mk"
-YOSYS_EXE="$HOME/Crucible/tools/yosys/0.63.0/tool_bin/yosys"
-OPENROAD_EXE="$HOME/Crucible/tools/openroad/26Q3-771-g7cfb2105c9/tool_bin/openroad"
-SUMMARY_FILE="$ROOT_DIR/results/sweep_summary.md"
+YOSYS_EXE="${YOSYS_EXE:-$(command -v yosys || true)}"
+OPENROAD_EXE="${OPENROAD_EXE:-$(command -v openroad || true)}"
+SUMMARY_FILE="$ROOT_DIR/results/sweep_matrix_results.md"
 
 if [ "$#" -lt 1 ]; then
   echo "Usage: $0 <variant> [clk_period_ns] [core_utilization]" >&2
