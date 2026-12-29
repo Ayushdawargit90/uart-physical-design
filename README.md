@@ -19,7 +19,9 @@ git status
 
 # Review baseline reports and logs
 ls -la results/
-Predictions & Held-Out Check
+```
+
+## Predictions & Held-Out Check
 predictions/predictions.md was the initial blind guess (8–10 ns), and predictions/p1_p4.md was the revised prediction (2.5 ns) after the 5.0 ns pilot runs at 35/55/65%, right before the 12-run sweep on 30/45/60%.
 
 P1 check: 2.5 ns passes across all three utilizations (WNS +0.04, +0.13, +0.04 ns, 0 DRC); 2.5 ns predicted vs. ~2.37 ns effective (2.5 - 0.13 ns) is within ~5% (inside the 10% tolerance).
