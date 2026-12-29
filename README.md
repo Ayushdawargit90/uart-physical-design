@@ -28,5 +28,5 @@ Held-out (u50_2.2ns): predictions/week3_heldout.md predicted setup failure, but 
 
 Known caveats: The Area column in results/sweep_matrix_results.md reports die/core area (14699.10, 9819.42, 7291.99 µm²) rather than final standard-cell area. At 1.8 ns, u45_1.8ns fails setup (-0.36 ns), while u30_1.8ns (ANT-0008) and u60_1.8ns (DPL-0033) stopped with tool errors rather than timing signoff. 6_1_merge.gds is blocked by a missing Python klayout module, and isolated make route is blocked by missing write_liberty_binary in the Crucible binary.
 
-AI Usage & Disclosure
+## AI Usage & Disclosure
 As a second-year Electrical Engineering student whose coursework so far covers digital systems (and not yet physical design, static timing analysis, or VLSI), I used AI to help draft the initial P1–P4 sweep predictions (predictions/p1_p4.md), scaffold scripts/documentation, and troubleshoot OpenROAD-flow-scripts/Crucible environment errors. All timing, area, power, DRC, and failure results in this repository—including the held-out u50_2.2ns pass (0.00 ns setup, 0.03 ns hold, 0 DRC)—come directly from the actual OpenROAD 6_finish.rpt reports and tool logs.
