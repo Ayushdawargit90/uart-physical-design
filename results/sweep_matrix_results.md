@@ -22,5 +22,6 @@
 | Variant | Clock (ns) | Util (%) | Area (µm²) | Power (mW) | WNS (ns) | TNS (ns) | DRC | Status / Failure Reason |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | --- |
 | u45_2.0ns | 2.0 | 45 | 9819.42 | NA | NA | NA | NA | FAIL: `5_1_grt.log` `ANT-0008` |
+| u50_2.2ns | 2.2 | 50 | NA | NA | +0.00 | NA | 0 | PASS (contradicts week3_heldout.md prior; hold 0.03 ns MET) |
 
 
