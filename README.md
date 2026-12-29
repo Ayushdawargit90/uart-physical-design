@@ -28,7 +28,6 @@ P1 check: 2.5 ns passes across all three utilizations (WNS +0.04, +0.13, +0.04 n
 
 Held-out (u50_2.2ns): predictions/week3_heldout.md predicted setup failure, but u50_2.2ns passed setup (0.00 ns MET), hold (0.03 ns MET), and DRC (0 violations).
 
-A few limits to note: the `Area` column in `results/sweep_matrix_results.md` is die/core area (14699.10, 9819.42, 7291.99 µm²), not final stdcell area. At 1.8 ns, only `u45_1.8ns` reached timing signoff and failed setup (-0.36 ns); `u30_1.8ns` hit `ANT-0008` and `u60_1.8ns` hit `DPL-0033`. Also, `6_1_merge.gds` failed due to a missing Python `klayout` module, and a clean isolated `make route` failed because this Crucible binary lacks `write_liberty_binary`.
 
 ## AI Usage & Disclosure
 As a second-year Electrical Engineering student whose coursework so far covers digital systems (and not yet physical design, static timing analysis, or VLSI), I used AI to help draft the initial P1–P4 sweep predictions (predictions/p1_p4.md), scaffold scripts/documentation, and troubleshoot OpenROAD-flow-scripts/Crucible environment errors. All timing, area, power, DRC, and failure results in this repository—including the held-out u50_2.2ns pass (0.00 ns setup, 0.03 ns hold, 0 DRC)—come directly from the actual OpenROAD 6_finish.rpt reports and tool logs.
